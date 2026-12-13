@@ -1,0 +1,17 @@
+# Blueprint do Render (https://render.com/docs/blueprint-spec). Segredos ficam como sync:false (preenchidos no painel).
+services:
+  - type: web
+    name: radar-do-negocio
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/saude
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: TRANSPARENCIA_API_KEY
+        sync: false
+      - key: DEMO_FALHAS
+        value: "true"

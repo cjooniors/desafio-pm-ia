@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  index.html
+  Vira no Next.js: `app/layout.tsx` (PrototypeBanner + AppHeader + <main>) e as rotas em `app/(pme)/...`.
+  Protótipo navegável: abre direto no navegador, sem build. Roteamento por hash em app.js.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar do negócio (protótipo) · Radar de Clientes e Sinal Verde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="prototype-banner" role="note">
+    Protótipo de desafio técnico. Não é um produto oficial da Serasa Experian. Dados fictícios.
+  </div>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__name">Radar do negócio <small>Protótipo</small></div>
+      <nav class="app-nav" aria-label="Principal">
+        <a href="#/radar" data-nav="radar">Radar</a>
+        <a href="#/nova-venda" data-nav="nova-venda">Nova venda a prazo</a>
+        <a href="#/importar" data-nav="importar">Importar carteira</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="page" tabindex="-1"></main>
+
+  <footer class="app-footer muted">
+    Dados de crédito (score, negativação, protesto) são simulados. Dados cadastrais e sanções viriam de fontes públicas reais
+    na versão funcional; neste protótipo navegável, tudo é mock. O sinal é uma recomendação: a decisão de vender é sua.
+  </footer>
+
+  <details class="demo-panel">
+    <summary>Painel de demonstração</summary>
+    <div class="field">
+      <label for="demo-estado">Ver estado desta tela</label>
+      <select id="demo-estado"></select>
+      <span class="field__hint">Só para a demo. Também funciona com <code>?estado=</code> na URL.</span>
+    </div>
+    <div class="field"><button type="button" class="btn" id="demo-reset">Reiniciar demo</button></div>
+  </details>
+
+  <script src="mock-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

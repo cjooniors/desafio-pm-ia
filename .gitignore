@@ -1,0 +1,19 @@
+# Segredos: nunca no repositório
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Editor / sistema
+.vscode/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# Arquivos temporários do Office (PowerPoint/Word abertos)
+~$*
