@@ -36,6 +36,22 @@ Revisor, como QA da solução, crie cenários de teste e homologue a solução. 
 **Resultado (resumo):** `docs/3-desenvolvimento/03-revisao.md` com 17 achados (1 crítico: app não publicado), 7 melhorias para validar com UX e arquiteto; `backend/tests/test_qa_revisor.py` (cenários adversariais, achados como xfail estrito); E2E no navegador e teste de carga em `backend/qa/`; `docs/3-desenvolvimento/03-escala-insumos.md`.
 **O que funcionou / o que não funcionou:** os testes provaram defeitos que o construtor (a mesma IA) não viu: cota contornável sem cookie, health check expulsando sessões, CPF real entrando pela planilha, filtro barrando "Devo vender para ele?". Duas falhas do E2E eram do próprio script de teste e foram descartadas depois de conferidas.
 
+### 2026-12-13 — redator — documento de produto
+**Prompt:**
+```
+Redator crie o Documento de produto (até 2 páginas). A análise da dor (quem sofre, tamanho, impacto no cliente e no negócio, alternativas atuais), a hipótese, a métrica de sucesso, o que ficou fora do escopo e por quê.
+```
+**Resultado (resumo):** `docs/3-desenvolvimento/06-documento-produto.md`, com números só do discovery, das personas e do pitch. A primeira versão tinha cerca de 1.500 palavras e passava de 2 páginas; foi cortada até caber (conferido no Word, A4, Calibri 11).
+**O que funcionou / o que não funcionou:** o redator propôs uma métrica nova de proteção ("vendas a prazo por loja não podem cair"), marcada como proposta para o humano confirmar. A lacuna do nº de PMEs que vendem a prazo continua visível, sem estimativa inventada.
+
+### 2026-12-14 — redator — visão de escala
+**Prompt:**
+```
+Crie um aquivo pdf com 1 página falando da visão de escala. Aqui foque em como a solução se relaciona com o portifólio de produtos criando oportunidade de interação com produtos já existe e/ou corrigindo dores que já possam existis neles. Também mencione que vários processos como, autenticação, segurança, observabilidade e limitações juridicas foram abstraidos no projeto e que devem ser revistos antes dos próximos
+```
+**Resultado (resumo):** `docs/3-desenvolvimento/07-visao-escala.md` e `.pdf` (1 página). O humano mudou o foco que o redator tinha previsto (segurança, LGPD, custo, observabilidade como lista técnica) para a relação com o portfólio Serasa; os temas técnicos viraram a tabela "o que foi abstraído e precisa ser revisto".
+**O que funcionou / o que não funcionou:** a primeira versão passou de 1 página e foi enxugada (linhas de tabela unidas). A exportação pelo Word travou com processos ocultos; o PDF passou a ser gerado pelo Edge headless.
+
 ### [data] — [agente] — [objetivo]
 **Prompt:**
 ```
